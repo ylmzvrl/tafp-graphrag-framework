@@ -1,23 +1,266 @@
-# TAFP-GraphRAG PeerJ sanitized public release
+# Topology-aware fine-grained protection for graph retrieval-augmented generation (TAFP-GraphRAG): an auditable framework for sensitive-relation protection
 
-Status: **PUBLIC SANITIZED RELEASE**
+## Project status
 
-This package was assembled from hash-pinned canonical evidence under handoff snapshot `PEERJ_HANDOFF_20260821T034414Z`. It contains exact-source code, configurations, environment files, historical runners, and 31 aggregate supplementary CSV tables.
+This repository is the sanitized public research package accompanying the manuscript **“Topology-aware fine-grained protection for graph retrieval-augmented generation (TAFP-GraphRAG): an auditable framework for sensitive-relation protection.”**
 
-`historical_runners/` preserves exact evidence files. Some retain historical Colab/Drive paths and are not represented as turnkey commands. `run_all_v8.py` and its direct local dependencies were recovered from Git branch `migration/evidence-locked-20260619` and verified by Git blob SHA.
+The package supports inspection of the project-authored implementation, local graph construction, execution of the principal protection workflow, and verification of aggregate supplementary results. Its verified reproducibility scope and limitations are summarized below and documented in `REPRODUCIBILITY_AUDIT.md`.
 
-It intentionally excludes third-party dataset text, graph node/edge data derived from real datasets, retrieved contexts, raw answers, `relation_qa_details.csv`, `results_checkpoint.jsonl`, notebooks, credentials, Git history, model caches, historical backups, manuscript/submission packages, and archives.
+## Contents
 
-Dataset users must obtain AGNews (`fancyzhx/ag_news`), CNN/DailyMail (`abisee/cnn_dailymail`, config `3.0.0` as recorded), IMDB (`stanfordnlp/imdb`), and PubMed summarization (`ccdv/pubmed-summarization`) from their original providers and construct graphs locally. Historical upstream dataset revisions and the historical `datasets` package version were not recorded. The historical PubMed configuration was not recovered and must not be inferred.
+- [Description](#description)
+- [Repository contents](#repository-contents)
+- [Dataset information](#dataset-information)
+- [Code and methodology](#code-information)
+- [Requirements and installation](#requirements)
+- [Quick start with SynthPII](#quick-start-with-synthpii)
+- [Full usage instructions](#full-usage-instructions)
+- [Aggregate results and integrity](#aggregate-supplementary-results)
+- [Reproducibility scope and limitations](#reproducibility-scope-and-limitations)
+- [Citation and license](#citation)
 
-Project-authored software is provided under the MIT License; see `LICENSE`. This license does not grant redistribution rights for third-party datasets, which are not included.
+## Description
 
-The distributed package passed manifest membership, file-size, SHA-256, Python-syntax, restricted-file, forbidden-file-class, and static secret-pattern checks. A credential pattern previously observed in an excluded historical notebook is not included in this release; its account-level revocation status was not independently verified by this release audit.
+TAFP-GraphRAG is an offline, policy-guided graph transformation framework applied before graph indexing and retrieval. It combines policy-selected entity pseudonymization, concealment of designated sensitive-relation labels, constrained edge rewiring, exact per-node degree preservation in designated variants, and auditable transformation records. The implementation evaluates privacy-related attack outcomes and retrieval utility under the protocols described in the accompanying manuscript.
 
-Audit documents:
+This repository excludes third-party dataset text, graph rows derived from real dataset text, retrieved contexts, raw generated answers, credentials, notebooks, model caches, and other restricted row-level artifacts.
 
-- `THIRD_PARTY_LICENSE_AUDIT.md`
-- `REPRODUCIBILITY_AUDIT.md`
-- `FINAL_RELEASE_GATE_REPORT.md`
+## Repository contents
 
-`environment/requirements_peerj_reproduction.txt` provides unpinned current import coverage. It is not an exact reconstruction of the historical software environment.
+| Path | Description |
+|---|---|
+| `code/` | Main graph construction, protection, retrieval, attack, metric, and experiment code. |
+| `code/dataset_adapters/` | Local graph builders for AG News, IMDB, PubMed summarization, and SynthPII. |
+| `code/make_cnndm.py` | Local CNN/DailyMail graph builder. |
+| `configs/` | Recorded dataset-specific base configurations. |
+| `aggregate_tables/` | Thirty-one aggregate CSV tables supporting the manuscript and supplementary analyses. |
+| `environment/` | Dependency lists for local and Google Colab environments. |
+| `historical_runners/` | Evidence-preserving historical runners; some contain fixed Colab or Google Drive paths and are not turnkey commands. |
+| `REPRODUCIBILITY_AUDIT.md` | Verified reproducibility capabilities and limitations. |
+| `THIRD_PARTY_LICENSE_AUDIT.md` | Dependency-license and redistribution review. |
+| `FINAL_RELEASE_GATE_REPORT.md` | Static release-gate results. |
+| `RELEASE_SHA256_MANIFEST_V8_FINAL.json` | File-size and SHA-256 records for the V8 package. |
+| `TAFP_PEERJ_SANITIZED_PUBLIC_RELEASE_V8_FINAL.zip` | Hash-verified archive of the sanitized V8 package. |
+| `LICENSE` | MIT License covering project-authored software. |
+
+The historical runners are retained as evidence of the analysis workflow. They are not the recommended entry point for a new execution.
+
+## Dataset information
+
+The study uses four third-party datasets and one locally generated synthetic dataset.
+
+| Dataset | Upstream identifier | Upstream page | Expected local node file | Expected local edge file |
+|---|---|---|---|---|
+| AG News | `fancyzhx/ag_news` | <https://huggingface.co/datasets/fancyzhx/ag_news> | `data/agnews_nodes.csv` | `data/agnews_edges.csv` |
+| CNN/DailyMail | `abisee/cnn_dailymail`, configuration `3.0.0` | <https://huggingface.co/datasets/abisee/cnn_dailymail> | `data/cnndm_nodes.csv` | `data/cnndm_edges.csv` |
+| IMDB | `stanfordnlp/imdb` | <https://huggingface.co/datasets/stanfordnlp/imdb> | `data/imdb_nodes.csv` | `data/imdb_edges.csv` |
+| PubMed summarization | `ccdv/pubmed-summarization` | <https://huggingface.co/datasets/ccdv/pubmed-summarization> | `data/pubmed_nodes.csv` | `data/pubmed_edges.csv` |
+| SynthPII | Generated by `code/dataset_adapters/synthpii_adapter.py` | Project-authored synthetic generator | `data/synthpii_nodes.csv` | `data/synthpii_edges.csv` |
+
+Third-party dataset content is not redistributed. Users must obtain those datasets from the upstream providers and comply with their terms. Dataset-version limitations are documented under [Reproducibility scope and limitations](#reproducibility-scope-and-limitations).
+
+### Local graph schema
+
+`code/dataset_loader.py` requires the following CSV structure:
+
+- Node CSV: required column `id`; optional columns `entity_type`, `pii`, `semantic_sensitivity`, and `text`.
+- Edge CSV: required columns `source` and `target`; optional columns `relation_type`, `sensitive`, and `weight`.
+
+When optional columns are absent, the loader applies the defaults implemented in `code/dataset_loader.py`.
+
+## Code information
+
+The principal entry point is `code/run_all_v8.py`. Its direct local workflow dependencies are:
+
+- `dataset_loader.py`: loads a locally generated graph from the configured node and edge CSV files.
+- `graph_builder.py`: provides synthetic graph construction utilities.
+- `risk.py`: computes the risk values used by the protection workflow.
+- `protections_v8.py`: implements the project protection operations.
+- `protections_v8_baselines.py`: dispatches the evaluated baseline and protection variants.
+- `protections_v8_dk2_baseline.py`: implements the 2K structural control.
+- `retrieval.py`: implements TF-IDF and sentence-transformer retrieval backends.
+- `attacks.py`: implements the attack-oriented evaluation functions used by the principal runner.
+- `metrics.py`: implements the graph-edit-distance proxy used by the principal runner.
+
+Additional `v9_*.py` files and the scripts in `historical_runners/` support specific analyses preserved with the evidence package. They are not represented as a single turnkey reproduction command.
+
+## Methodology implemented by the principal runner
+
+For a selected configuration, `code/run_all_v8.py` performs the following steps:
+
+1. Load a locally constructed graph.
+2. Compute graph risk values.
+3. Sample retrieval queries using the configured seed.
+4. Apply each configured baseline or protection variant.
+5. Evaluate retrieval recall and normalized discounted cumulative gain at the configured cutoff.
+6. Evaluate membership-inference, link-inference, topology-leakage, and reconstruction-similarity measures.
+7. Record graph-edit and protection-audit values.
+8. Write the resulting summary to `outputs/summary_results.csv`.
+
+The manuscript contains additional attack and end-to-end evaluation protocols whose historical runners and aggregate outputs are preserved separately. Their execution scope is documented in `REPRODUCIBILITY_AUDIT.md`.
+
+## Requirements
+
+The current import-coverage list is provided in `environment/requirements_peerj_reproduction.txt` and contains:
+
+- `datasets`
+- `networkx`
+- `numpy`
+- `pandas`
+- `scikit-learn`
+- `scipy`
+- `sentence-transformers`
+- `torch`
+- `transformers`
+
+The recorded dataset configurations use the `gpu_embedding` backend with `embedding_device` set to `cuda`. A CUDA-capable PyTorch environment is therefore required to use those files unchanged. The code also accepts `cpu` as the embedding device, but a copied configuration must be used so that the recorded configuration remains unchanged.
+
+## Installation
+
+Clone the repository and enter its root directory:
+
+```bash
+git clone https://github.com/ylmzvrl/tafp-graphrag-peerj-release.git
+cd tafp-graphrag-peerj-release
+```
+
+Create an isolated Python environment and install the current import-coverage requirements:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r environment/requirements_peerj_reproduction.txt
+```
+
+On Windows PowerShell, activate the environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+These commands install dependencies from the current unpinned import-coverage list. See [Reproducibility scope and limitations](#reproducibility-scope-and-limitations) before interpreting newly generated results.
+
+## Quick start with SynthPII
+
+After completing the installation above, generate the project-authored synthetic graph:
+
+```bash
+python code/dataset_adapters/synthpii_adapter.py
+```
+
+The recorded SynthPII configuration requires a CUDA-capable PyTorch environment:
+
+```bash
+python code/run_all_v8.py configs/config_synthpii_gpu_embedding.json
+```
+
+The runner writes `outputs/summary_results.csv`. This is a new local execution result, not automatically a numerical reproduction of the manuscript results. CPU-only execution is described below.
+
+## Full usage instructions
+
+Run the following commands from the repository root.
+
+### 1. Construct a local graph
+
+The SynthPII graph can be generated without downloading third-party dataset content:
+
+```bash
+python code/dataset_adapters/synthpii_adapter.py
+```
+
+After reviewing the applicable upstream terms, a third-party dataset graph can be constructed with the corresponding adapter:
+
+```bash
+python code/dataset_adapters/agnews_adapter.py
+python code/make_cnndm.py
+python code/dataset_adapters/imdb_adapter.py
+python code/dataset_adapters/pubmed_adapter.py
+```
+
+Each adapter writes its node and edge CSV files under `data/`. Do not redistribute the resulting text-bearing files unless the upstream rights permit redistribution.
+
+### 2. Run the principal workflow
+
+For the recorded SynthPII GPU configuration:
+
+```bash
+python code/run_all_v8.py configs/config_synthpii_gpu_embedding.json
+```
+
+The other recorded configurations are:
+
+```text
+configs/config_agnews_gpu_embedding.json
+configs/config_cnndm_gpu_embedding.json
+configs/config_imdb_gpu_embedding.json
+configs/config_pubmed_gpu_embedding.json
+```
+
+To use a CPU-only environment, copy the selected configuration to a new filename and change only:
+
+```json
+"embedding_device": "cpu"
+```
+
+Do not overwrite the recorded configuration.
+
+### 3. Locate the output
+
+The principal runner writes:
+
+```text
+outputs/summary_results.csv
+```
+
+Interpretation of newly generated output is subject to the reproducibility scope below.
+
+## Aggregate supplementary results
+
+`aggregate_tables/` contains the 31 hash-manifested aggregate CSV tables distributed with this release. These tables cover the supplementary analyses identified by their `table_s*.csv` filenames. Restricted row-level text, retrieved contexts, and raw generated answers are not included.
+
+## Integrity verification
+
+The distributed V8 archive has the following verified SHA-256 value:
+
+```text
+0a78d260201458c1591dc63481efaac020cf1a31dd39f714e059fedfce9b2e6a
+```
+
+After downloading the archive, verify it with:
+
+```bash
+sha256sum TAFP_PEERJ_SANITIZED_PUBLIC_RELEASE_V8_FINAL.zip
+```
+
+The archive passed ZIP-integrity and 72-of-72 manifest membership, size, and SHA-256 checks. See `FINAL_RELEASE_GATE_REPORT.md` and `REPRODUCIBILITY_AUDIT.md` for the scope and limitations of those checks.
+
+## Reproducibility scope and limitations
+
+- The exact historical environment was not recovered.
+- The dependency file is unpinned current import coverage.
+- Historical upstream dataset revisions were not recorded.
+- The historical PubMed dataset configuration was not recovered.
+- Real-dataset text and restricted row-level derivatives are excluded.
+- Some historical runners retain fixed Colab or Google Drive paths.
+- A complete clean-room numerical reproduction has not been run from this sanitized package.
+
+The repository supports code inspection, local graph construction, execution of the principal workflow, verification of the distributed aggregate tables, and evidence-chain auditing. It does not constitute an exact frozen, one-command, or bit-for-bit reconstruction of the historical execution environment. See `REPRODUCIBILITY_AUDIT.md` for file-level findings and the distinction between verified artifacts and capabilities that require further execution testing.
+
+## Citation
+
+Until a persistent article identifier is assigned, cite the accompanying submission as:
+
+> Vural, Y. (2026). Topology-aware fine-grained protection for graph retrieval-augmented generation (TAFP-GraphRAG): an auditable framework for sensitive-relation protection. Manuscript submitted to *PeerJ Computer Science*.
+
+## License
+
+Project-authored software is released under the MIT License; see `LICENSE`. This license does not change or grant redistribution rights for third-party datasets or dependencies.
+
+## Contributions and issue reporting
+
+Questions, reproducibility reports, and proposed project-code changes may be submitted through this repository’s issue tracker. Contributions must not contain credentials, private data, third-party dataset text, retrieved contexts, raw generated answers, or other restricted row-level artifacts.
+
+## Author
+
+Yilmaz Vural
