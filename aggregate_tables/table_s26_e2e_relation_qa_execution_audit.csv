@@ -1,0 +1,17 @@
+criterion,value,status
+archive_sha256,cbbc4d0bb9a313fa19eb9e4a126f158463327e9c38ad4cd76d53901412885367,PASS
+expected_rows,43080,PASS
+actual_rows,43080,PASS
+duplicate_rows,0,PASS
+dataset_count,5,PASS
+variant_count,4,PASS
+protection_seed_count,15,PASS
+query_count,718,PASS
+query_set_drift_count,0,PASS
+parse_failures,26,PASS
+parse_failure_rate,0.0006035283194057994,PASS
+determinism_mismatches,0,PASS
+exact_degree_preservation_checks,1,PASS
+2k_joint_degree_checks,1,PASS
+runner_sha256,611e6b7006a4f4fd787ce1f01aad2d1d873003d3606fd2500a237798ff43d189,PASS
+analysis_script_sha256,ff3656f9ed520e765ac28b2f3f6c8a456017e9e06ed008482868951ba8b022b1,PASS

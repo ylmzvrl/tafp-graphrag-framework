@@ -1,0 +1,10 @@
+datasets
+networkx
+numpy
+pandas
+scikit-learn
+scipy
+sentence-transformers
+torch
+transformers
+

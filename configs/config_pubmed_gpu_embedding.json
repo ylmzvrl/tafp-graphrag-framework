@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "num_entities": 500,
+  "num_relations": 1400,
+  "num_queries": 100,
+  "retrieval_k": 10,
+  "retrieval_backend": "gpu_embedding",
+  "entity_mask_rate": 0.75,
+  "relation_remove_rate": 0.12,
+  "topology_rewire_rate": 0.08,
+  "variants": [
+    "baseline",
+    "entity_only",
+    "relation_only",
+    "topology_only",
+    "full"
+  ],
+  "dataset_mode": "real_csv",
+  "node_csv_path": "data/pubmed_nodes.csv",
+  "edge_csv_path": "data/pubmed_edges.csv",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_batch_size": 64,
+  "embedding_device": "cuda",
+  "dataset_name": "PubMed"
+}

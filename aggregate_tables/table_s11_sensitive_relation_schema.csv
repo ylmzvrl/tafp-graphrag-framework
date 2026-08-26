@@ -1,0 +1,6 @@
+dataset_name,nodes,edges,relation_types,sensitive_edges,non_sensitive_edges,sensitive_ratio,assignment_basis
+AGNews,2614,6542,4,3552,2990,0.5429532253133599,Policy-assigned public-domain proxy based on topic and relation context
+CNN_DM,4953,15248,7,13996,1252,0.917890870933893,Policy-assigned public-domain proxy based on sensitive news topics and summary exposure
+IMDB,3119,8102,4,5680,2422,0.7010614663046162,"Policy-assigned public-domain proxy based on opinion, negative sentiment, and spoiler context"
+PubMed,1070,4254,7,4101,153,0.964033850493653,Policy-assigned medical-relation proxy; not a claim of patient-level confidentiality
+SynthPII,800,2400,9,2207,193,0.9195833333333333,Synthetic PII and sensitive workflow relation policy
