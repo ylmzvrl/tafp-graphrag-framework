@@ -235,6 +235,8 @@ sha256sum TAFP_PEERJ_SANITIZED_PUBLIC_RELEASE_V8_FINAL.zip
 
 The archive passed ZIP-integrity and 72-of-72 manifest membership, size, and SHA-256 checks. See `FINAL_RELEASE_GATE_REPORT.md` and `REPRODUCIBILITY_AUDIT.md` for the scope and limitations of those checks.
 
+The V8 release manifest validates the immutable contents of the distributed V8 archive. The live repository README was subsequently revised to address PeerJ's documentation request; therefore, the README hash recorded in the V8 archive manifest does not represent the current live README. The code, configurations, aggregate tables, environment files, and historical runners remain byte-identical to their V8 archive counterparts.
+
 ## Reproducibility scope and limitations
 
 - The exact historical environment was not recovered.
