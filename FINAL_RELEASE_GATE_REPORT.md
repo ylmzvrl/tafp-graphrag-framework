@@ -14,7 +14,7 @@ Status: **PUBLIC SANITIZED RELEASE — STATIC PACKAGE GATES PASSED**
 | Project repository license | PASS | Author approved MIT; `LICENSE` is included. |
 | Exact historical environment | NOT RECOVERED | Must not be claimed. |
 | Clean-room numerical reproduction | NOT RUN | No experiment was authorized or executed. |
-| Public GitHub repository | PASS | Published at `ylmzvrl/tafp-graphrag-peerj-release`. |
+| Public GitHub repository | PASS | Published at `ylmzvrl/tafp-graphrag-framework`. |
 | Immutable public archive/DOI | NOT CREATED | GitHub is public but is not an immutable DOI archive. |
 | Manuscript data-availability statement | PENDING | Must use verified public and immutable archive URLs. |
 
