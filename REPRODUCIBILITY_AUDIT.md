@@ -3,7 +3,7 @@
 ## Passed
 
 - All included Python files parse successfully.
-- The nine externally imported Python packages are represented in `environment/requirements_peerj_reproduction.txt`.
+- The nine externally imported Python packages are represented in `environment/requirements_reproduction.txt`.
 - Five recorded base configuration files are included.
 - `run_all_v8.py` and its direct local dependencies are hash-pinned to recovered Git blobs.
 - Thirty-one aggregate supplementary result tables are included and hash-manifested.
