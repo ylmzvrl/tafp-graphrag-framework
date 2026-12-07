@@ -1,5 +1,5 @@
 {
-  "current_snapshot": "PEERJ_HANDOFF_20260821T034414Z",
+  "current_snapshot": "HANDOFF_20260821T034414Z",
   "handoff_manifest_sha256": "6e46b875511ac03bd4aa3780299c512a9f954f05a570beafe4051da931447983",
   "source_exact_hash_pinning": true,
   "run_all_v8_recovery": "RECOVERED_AND_GIT_BLOB_VERIFIED",
@@ -7,7 +7,7 @@
   "experiments_run": false,
   "external_publication_authorized": false,
   "next_gate": "INDEPENDENT_CANDIDATE_SECRET_LICENSE_SIZE_HASH_AND_CONTENT_VERIFICATION",
-  "schema": "tafp-peerj-sanitized-public-release-v8",
+  "schema": "tafp-sanitized-public-release-v8",
   "created_utc": "2026-08-21T06:35:08.585585+00:00",
   "status": "PUBLIC_SANITIZED_RELEASE",
   "record_count_excluding_manifest": 72,
@@ -332,7 +332,7 @@
       "sha256": "a9587ea995b66401aad0bde5473fa175d4fbf78e0737354072f303484931bff2"
     },
     {
-      "path": "environment/requirements_peerj_reproduction.txt",
+      "path": "environment/requirements_reproduction.txt",
       "size_bytes": 92,
       "sha256": "f529b6b9772be1d1958eafaec39ec1fa1286b6b48d18f40e9ad401a03049e2aa"
     },
@@ -378,6 +378,6 @@
     }
   ],
   "repository_license": "MIT",
-  "public_repository": "https://github.com/ylmzvrl/tafp-graphrag-peerj-release",
+  "public_repository": "https://github.com/ylmzvrl/tafp-graphrag-framework",
   "immutable_archive_doi": "NOT_CREATED"
 }
