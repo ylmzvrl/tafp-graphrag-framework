@@ -40,7 +40,7 @@ This repository excludes third-party dataset text, graph rows derived from real 
 | `THIRD_PARTY_LICENSE_AUDIT.md` | Dependency-license and redistribution review. |
 | `FINAL_RELEASE_GATE_REPORT.md` | Static release-gate results. |
 | `RELEASE_SHA256_MANIFEST_V8_FINAL.json` | File-size and SHA-256 records for the V8 package. |
-| `TAFP_PEERJ_SANITIZED_PUBLIC_RELEASE_V8_FINAL.zip` | Hash-verified archive of the sanitized V8 package. |
+| `TAFP_SANITIZED_PUBLIC_RELEASE_V8_FINAL.zip` | Hash-verified archive of the sanitized V8 package. |
 | `LICENSE` | MIT License covering project-authored software. |
 
 The historical runners are retained as evidence of the analysis workflow. They are not the recommended entry point for a new execution.
@@ -101,7 +101,7 @@ The manuscript contains additional attack and end-to-end evaluation protocols wh
 
 ## Requirements
 
-The current import-coverage list is provided in `environment/requirements_peerj_reproduction.txt` and contains:
+The current import-coverage list is provided in `environment/requirements_reproduction.txt` and contains:
 
 - `datasets`
 - `networkx`
@@ -120,8 +120,8 @@ The recorded dataset configurations use the `gpu_embedding` backend with `embedd
 Clone the repository and enter its root directory:
 
 ```bash
-git clone https://github.com/ylmzvrl/tafp-graphrag-peerj-release.git
-cd tafp-graphrag-peerj-release
+git clone https://github.com/ylmzvrl/tafp-graphrag-framework.git
+cd tafp-graphrag-framework
 ```
 
 Create an isolated Python environment and install the current import-coverage requirements:
@@ -130,7 +130,7 @@ Create an isolated Python environment and install the current import-coverage re
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r environment/requirements_peerj_reproduction.txt
+python -m pip install -r environment/requirements_reproduction.txt
 ```
 
 On Windows PowerShell, activate the environment with:
@@ -230,12 +230,12 @@ The distributed V8 archive has the following verified SHA-256 value:
 After downloading the archive, verify it with:
 
 ```bash
-sha256sum TAFP_PEERJ_SANITIZED_PUBLIC_RELEASE_V8_FINAL.zip
+sha256sum TAFP_SANITIZED_PUBLIC_RELEASE_V8_FINAL.zip
 ```
 
 The archive passed ZIP-integrity and 72-of-72 manifest membership, size, and SHA-256 checks. See `FINAL_RELEASE_GATE_REPORT.md` and `REPRODUCIBILITY_AUDIT.md` for the scope and limitations of those checks.
 
-The V8 release manifest validates the immutable contents of the distributed V8 archive. The live repository README was subsequently revised to address PeerJ's documentation request; therefore, the README hash recorded in the V8 archive manifest does not represent the current live README. The code, configurations, aggregate tables, environment files, and historical runners remain byte-identical to their V8 archive counterparts.
+The V8 release manifest validates the immutable contents of the distributed V8 archive. The live repository README was subsequently revised; therefore, the README hash recorded in the V8 archive manifest does not represent the current live README. The code, configurations, aggregate tables, environment files, and historical runners remain byte-identical to their V8 archive counterparts.
 
 ## Reproducibility scope and limitations
 
@@ -253,7 +253,7 @@ The repository supports code inspection, local graph construction, execution of 
 
 Until a persistent article identifier is assigned, cite the accompanying submission as:
 
-> Vural, Y. (2026). Topology-aware fine-grained protection for graph retrieval-augmented generation (TAFP-GraphRAG): an auditable framework for sensitive-relation protection. Manuscript submitted to *PeerJ Computer Science*.
+> Vural, Y. (2026). Topology-aware fine-grained protection for graph retrieval-augmented generation (TAFP-GraphRAG): an auditable framework for sensitive-relation protection. Manuscript in preparation.
 
 ## License
 
